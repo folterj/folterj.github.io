@@ -34,6 +34,7 @@ Run it again by hand: Actions → Build and deploy → Run workflow.
 - Email: Cloudflare Email Routing forwards every address at the domain (catch-all) to folterj@gmail.com. Its MX and SPF records are managed by Cloudflare; don't delete them.
 
 ## Things to watch
+- If a card image goes missing (e.g. a repo moves or renames the file), the build skips it and the card shows the owner's logo instead; the run gets a yellow warning in Actions naming the image. Update its path in `images`.
 - GitHub disables the daily schedule after 60 days without commits to this repo and sends an email; re-enable it under Actions, or push any change.
 - After a DNS change, a router or browser can show the old site for a few hours; check from another network before changing anything.
 - The previous Joomla site (pages, images, downloads) is backed up at `E:\Personal\PersonalPage\joostdefolter.info-backup`.

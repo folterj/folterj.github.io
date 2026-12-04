@@ -161,9 +161,16 @@ def build():
     publications = fetch_publications(config['orcid'])
 
     shutil.rmtree(SITE, ignore_errors=True)
-    images = config.get('images', {})
-    for name, image in images.items():
-        image['thumbnail'] = make_thumbnail(name, image['src'])
+    images = {}
+    for name, image in config.get('images', {}).items():
+        try:
+            image['thumbnail'] = make_thumbnail(name, image['src'])
+        except Exception as error:
+            # A moved or broken image shouldn't stop the build: the card falls back to its owner's logo.
+            # The ::warning:: prefix shows it as an annotation on the GitHub Actions run.
+            print(f'::warning::Skipped the card image for {name} ({image["src"]}): {error}')
+            continue
+        images[name] = image
 
     template = (ROOT / 'template.html').read_text(encoding='utf-8')
     page = (template

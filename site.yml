@@ -84,6 +84,9 @@ images:
     fit: contain
   folterj/ProMISE2:
     src: images/promise2.png
+  folterj/IEEE11073Analyser:
+    src: https://raw.githubusercontent.com/folterj/IEEE11073Analyser/HEAD/IEEE11073Analyser/health_256.tif
+    fit: contain
   NL-BioImaging/imaging-metadata-converter:
     src: images/imaging-metadata-converter.svg
   NL-BioImaging/fair-metadata-integration:

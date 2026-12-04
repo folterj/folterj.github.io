@@ -55,7 +55,7 @@ featured:
 # Card images: a URL or a path in this repo; fit "contain" shows logos and diagrams whole instead of cropping
 images:
   NL-BioImaging/biomero:
-    src: https://raw.githubusercontent.com/NL-BioImaging/biomero/HEAD/resources/tutorials/images/cellexpansion.png
+    src: https://raw.githubusercontent.com/NL-BioImaging/biomero/HEAD/docs/tutorials/images/cellexpansion.png
   NL-BioImaging/NL-BIOMERO:
     src: https://raw.githubusercontent.com/NL-BioImaging/NL-BIOMERO/HEAD/docs/BIOMERO2_overview.png
     fit: contain
@@ -63,7 +63,7 @@ images:
     src: https://raw.githubusercontent.com/FrancisCrickInstitute/OmeSliCC/HEAD/docs/images/logo.png
     fit: contain
   NL-BioImaging/biomero-converter:
-    src: https://raw.githubusercontent.com/NL-BioImaging/biomero-converter/HEAD/docs/images/logo.png
+    src: https://raw.githubusercontent.com/NL-BioImaging/biomero-converter/HEAD/docs/images/icon.png
     fit: contain
   SBEMimage/SBEMimage:
     src: https://raw.githubusercontent.com/SBEMimage/SBEMimage/HEAD/docs/images/viewport.jpg
@@ -75,7 +75,8 @@ images:
     src: https://raw.githubusercontent.com/ccp-volume-em/guide/HEAD/docs/images/logo.png
     fit: contain
   ccp-volume-em/muvis-align:
-    src: https://raw.githubusercontent.com/ccp-volume-em/muvis-align/HEAD/docs/images/EMPAIR12193overlay.png
+    src: https://raw.githubusercontent.com/ccp-volume-em/muvis-align/HEAD/docs/images/muvis-align-logo.png
+    fit: contain
   folterj/BioImageOperation:
     src: images/bioimageoperation_tracking.png
   ome/ngff:

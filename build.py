@@ -126,10 +126,36 @@ def describe(repo, description, funder):
     return f'{description} ({funder}-funded)' if funder else description
 
 
+def render_group(group, repos, images):
+    """One card for several related repos: its image is the first repo's, and each repo gets a link."""
+    members = [repos[name] for name in group['repos']]
+    first = members[0]
+    image = images.get(group['repos'][0])
+    if image:
+        thumbnail = f'<img src="{escape(image["thumbnail"])}" alt="" loading="lazy">'
+        thumbnail_class = f'thumb {image.get("fit", "cover")}'
+    else:
+        thumbnail = f'<img src="{escape(first["owner"]["avatar_url"])}&s=120" alt="" loading="lazy">'
+        thumbnail_class = 'thumb placeholder'
+    languages = ''.join(f'<span>{escape(language)}</span>' for language in dict.fromkeys(repo['language'] for repo in members if repo.get('language')))
+    stars = sum(repo['stargazers_count'] for repo in members)
+    links = ''.join(f'<a href="{escape(repo["html_url"])}">{escape(repo["name"])}</a>' for repo in members)
+    return (
+        f'<article class="card">'
+        f'<a class="{thumbnail_class}" href="{escape(first["html_url"])}" tabindex="-1">{thumbnail}</a>'
+        f'<div class="owner"><img src="{escape(first["owner"]["avatar_url"])}&s=40" alt="" loading="lazy">{escape(first["owner"]["login"])}</div>'
+        f'<h3>{escape(group["group"])}</h3>'
+        f'<p>{escape(group.get("description", ""))}</p>'
+        f'<div class="members">{links}</div>'
+        f'<div class="meta">{languages}<span>★ {stars}</span></div>'
+        f'</article>')
+
+
 def render_featured(featured, repos, titles, descriptions, funding, images):
     sections = []
     for section in featured:
         cards = ''.join(
+            render_group(name, repos, images) if isinstance(name, dict) else
             render_repo(repos[name], titles.get(name, repos[name]['name']), describe(repos[name], descriptions.get(name), funding.get(name)), images.get(name))
             for name in section['repos'])
         sections.append(f'<section><h2>{escape(section["section"])}</h2><div class="grid">{cards}</div></section>')
@@ -155,7 +181,9 @@ def render_publications(publications, paper_repos):
 def build():
     config = yaml.safe_load((ROOT / 'site.yml').read_text(encoding='utf-8'))
     paper_repos = {doi.lower(): names for doi, names in config['paper_repos'].items()}
-    repo_names = {name for section in config['featured'] for name in section['repos']}
+    # An entry is a repo name, or a group of repos shown as one card
+    repo_names = {name for section in config['featured'] for entry in section['repos']
+                  for name in (entry['repos'] if isinstance(entry, dict) else [entry])}
     repos = {name: github(f'repos/{name}') for name in repo_names}
     orgs = [github(f'orgs/{org["login"]}') for org in github(f'users/{config["github_user"]}/orgs')]
     publications = fetch_publications(config['orcid'])
